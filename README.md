@@ -57,7 +57,7 @@ npm run lint     # tsc --noEmit type check
 npm run build    # prebuild (prerender manifest, llms.txt, RSS) + vite build
 ```
 
-`npm run lint` passes on the current tree. `npm run build` runs the `prebuild` step first ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`), then `vite build` with the per-route prerender plugin in [vite.config.ts](vite.config.ts), which writes one static HTML file per route with its own title, description, canonical tag, Open Graph tags, and JSON-LD.
+`npm run lint` passes (verified 2026-12-08). `npm run build` runs the `prebuild` step first ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`), then `vite build` with the per-route prerender plugin in [vite.config.ts](vite.config.ts), which writes one static HTML file per route with its own title, description, canonical tag, Open Graph tags, and JSON-LD. `vite build` verified 2026-12-08: emits `dist/` with `index.html` and `sitemap.xml`.
 
 ## Deploy
 
