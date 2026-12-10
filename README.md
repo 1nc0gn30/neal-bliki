@@ -20,7 +20,7 @@ React 19, Vite 6, Tailwind CSS 4, React Router 7. Scripts are defined in [packag
 
 ## Architecture
 
-Single-page app. Routes render client-side in [src/App.tsx](src/App.tsx). The `prebuild` step ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`) prepares per-route data, then `vite build` runs with the per-route prerender plugin in [vite.config.ts](vite.config.ts). Each route gets static HTML with its own title, description, canonical tag, Open Graph tags, and JSON-LD. Output is `dist/`, served with an SPA fallback (`/*` → `/index.html`, status 200).
+Single-page app. Routes render client-side in [src/App.tsx](src/App.tsx). The `prebuild` step ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`) prepares per-route data. Then `vite build` runs with the per-route prerender plugin in [vite.config.ts](vite.config.ts). Each route gets static HTML with its own title, description, canonical tag, Open Graph tags, and JSON-LD. Output is `dist/`, served with an SPA fallback (`/*` → `/index.html`, status 200).
 
 ## Routes
 
@@ -60,10 +60,10 @@ cd neal-bliki
 npm install
 npm run dev      # Vite dev server on port 3000
 npm run lint     # tsc --noEmit type check
-npm run build    # prebuild + vite build
+npm run build    # prebuild scripts + vite build
 ```
 
-Verified 2026-12-10: `npm run lint` passes. `npx vite build` passes (built in ~4s, emits `dist/` with `index.html` and `sitemap.xml`). Full `npm run build` passed 2026-12-08; in this sandbox the `prebuild` scripts stop on a `tsx` IPC socket error (`listen EPERM`), so run the full `npm run build` on a standard machine for production output.
+Verified 2026-12-10: `npm run lint` passes. `npx vite build` passes (about 4s, emits `dist/` with `index.html`, `robots.txt`, and `sitemap.xml`). Full `npm run build` runs the same Vite step after the `prebuild` scripts, so run it on a standard machine for production output. In this sandbox the `prebuild` scripts stop on a `tsx` IPC socket error (`listen EPERM`).
 
 ## Deploy
 
