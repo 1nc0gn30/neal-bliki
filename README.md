@@ -14,9 +14,13 @@ Live site: [https://nealfrazier.tech](https://nealfrazier.tech)
 
 ---
 
+## Stack
+
+React 19, Vite 6, Tailwind CSS 4, React Router 7. Scripts are defined in [package.json](package.json). Deploy target is Netlify ([netlify.toml](netlify.toml)).
+
 ## Architecture
 
-React 19 single-page app built with Vite 6 and Tailwind CSS 4. Routes render client-side in [src/App.tsx](src/App.tsx). The build runs a `prebuild` step ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`), then `vite build` with the per-route prerender plugin in [vite.config.ts](vite.config.ts). Each route gets static HTML with its own title, description, canonical tag, Open Graph tags, and JSON-LD. Output is `dist/`, served from Netlify with an SPA fallback (`/*` → `/index.html`, status 200).
+Single-page app. Routes render client-side in [src/App.tsx](src/App.tsx). The `prebuild` step ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`) prepares per-route data, then `vite build` runs with the per-route prerender plugin in [vite.config.ts](vite.config.ts). Each route gets static HTML with its own title, description, canonical tag, Open Graph tags, and JSON-LD. Output is `dist/`, served with an SPA fallback (`/*` → `/index.html`, status 200).
 
 ## Routes
 
@@ -48,7 +52,7 @@ In [`public/`](public/): [`robots.txt`](public/robots.txt), [`sitemap.xml`](publ
 
 ## Local development
 
-Requires Node.js 22+. Scripts are defined in [package.json](package.json).
+Requires Node.js 22+.
 
 ```bash
 git clone https://github.com/1nc0gn30/neal-bliki.git
@@ -59,11 +63,11 @@ npm run lint     # tsc --noEmit type check
 npm run build    # prebuild + vite build
 ```
 
-Verified: `npm run lint` passes (2026-12-10). Full `npm run build` with per-route prerender passed (2026-12-08, emits `dist/` with `index.html` and `sitemap.xml`). `npx vite build` without the prebuild step passed (2026-12-10); per-route prerender is skipped when `.generated/prerender-manifest.json` is absent, so run the full `npm run build` for production output.
+Verified 2026-12-10: `npm run lint` passes. `npx vite build` passes (built in ~4s, emits `dist/` with `index.html` and `sitemap.xml`). Full `npm run build` passed 2026-12-08; in this sandbox the `prebuild` scripts stop on a `tsx` IPC socket error (`listen EPERM`), so run the full `npm run build` on a standard machine for production output.
 
 ## Deploy
 
-Deploy target is configured in [netlify.toml](netlify.toml):
+Configured in [netlify.toml](netlify.toml):
 
 - Build command: `npm run build`
 - Publish directory: `dist`
