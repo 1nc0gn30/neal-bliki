@@ -4,7 +4,7 @@
 
 # neal-bliki
 
-Personal site and blog/wiki for Neal Frazier, covering web development notes, local SEO references for the 757 Hampton Roads area, and an interactive Pixel Pets demo.
+Personal site and blog/wiki for Neal Frazier. Web development notes, local SEO references for the 757 Hampton Roads area, and an interactive Pixel Pets demo.
 
 Live site: [https://nealfrazier.tech](https://nealfrazier.tech)
 
@@ -14,9 +14,11 @@ Live site: [https://nealfrazier.tech](https://nealfrazier.tech)
 
 ---
 
-## Routes
+## Architecture
 
-Defined in [src/App.tsx](src/App.tsx). All routes render client-side with per-route prerendered HTML (see Build).
+React 19 single-page app built with Vite 6 and Tailwind CSS 4. Routes render client-side in [src/App.tsx](src/App.tsx). The build runs a `prebuild` step ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`), then `vite build` with the per-route prerender plugin in [vite.config.ts](vite.config.ts). Each route gets static HTML with its own title, description, canonical tag, Open Graph tags, and JSON-LD. Output is `dist/`, served from Netlify with an SPA fallback (`/*` → `/index.html`, status 200).
+
+## Routes
 
 | Path | Content |
 | :--- | :--- |
@@ -54,10 +56,10 @@ cd neal-bliki
 npm install
 npm run dev      # Vite dev server on port 3000
 npm run lint     # tsc --noEmit type check
-npm run build    # prebuild (prerender manifest, llms.txt, RSS) + vite build
+npm run build    # prebuild + vite build
 ```
 
-`npm run lint` passes (verified 2026-12-08). `npm run build` runs the `prebuild` step first ([scripts/](scripts/): `generate-prerender-manifest.ts`, `generate-llms-txt.ts`, `generate-rss-feed.ts`), then `vite build` with the per-route prerender plugin in [vite.config.ts](vite.config.ts), which writes one static HTML file per route with its own title, description, canonical tag, Open Graph tags, and JSON-LD. `vite build` verified 2026-12-08: emits `dist/` with `index.html` and `sitemap.xml`.
+Verified: `npm run lint` passes (2026-12-10). Full `npm run build` with per-route prerender passed (2026-12-08, emits `dist/` with `index.html` and `sitemap.xml`). `npx vite build` without the prebuild step passed (2026-12-10); per-route prerender is skipped when `.generated/prerender-manifest.json` is absent, so run the full `npm run build` for production output.
 
 ## Deploy
 
